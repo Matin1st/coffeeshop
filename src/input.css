@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+@layer base {
+    @font-face {
+      font-family: 'vazir regular';
+      src: url("../fonts/vazir/Vazirmatn-Regular.woff2") format('woff2');
+      font-display: swap;
+    }
+    @font-face {
+        font-family: 'vazir bold';
+        src: url("../fonts/vazir/Vazirmatn-Bold.woff2") format('woff2');
+        font-display: swap;
+      }
+    @font-face {
+    font-family: 'vazir semibold';
+    src: url("../fonts/vazir/Vazirmatn-SemiBold.woff2") format('woff2');
+    font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'diplomat';
+        src: url("../fonts/diplomat/Far_Diplomat.ttf") format('truetype');
+        font-display: swap;
+        }
+
+    /* body {
+        background-image:url("../images/headerBgDesktop.png");
+        background-repeat: no-repeat;
+    } */
+  }
+
+
+@layer components {
+
+  .submenu {
+    @apply hidden gap-3 flex-col mt-4 pr-7 text-zinc-600 dark:text-white
+  }
+  .submenu--open {
+    @apply flex 
+
+  }
+
+  .submenu__item--active::after {
+    position: absolute;
+    content: "";
+    display: block;
+    width: 4px;
+    height: 4px;
+    border-radius: 100px;
+    right: 0;
+    bottom: 0;
+    top: 0;
+    margin: auto;
+    background-color: #FDBA74;
+  }
+  .submenu__item--active {
+    padding-right: 10px;
+    position: relative;
+    color: #FDBA74;
+
+  }
+
+  html.dark .products {
+    background-image:url("../images/body-bg.png");
+
+  }
+
+  .products {
+    background: linear-gradient(rgba(243, 244, 246, 0.65), rgba(243, 244, 246, 0.65)), url("../images/body-bg.png");
+    height: auto;
+    background-repeat: no-repeat;
+    bg-size: 100%;
+
+  }
+}
